@@ -1,0 +1,23 @@
+﻿################################################################################
+# Este archivo .gitignore ha sido creado automáticamente por Microsoft(R) Visual Studio.
+################################################################################
+
+*.env
+/bin/Debug/net10.0/Chatbot.dll
+/bin/Debug/net10.0/Chatbot.exe
+/bin/Debug/net10.0/Chatbot.pdb
+/obj/Debug/net10.0/ref/Chatbot.dll
+/obj/Debug/net10.0/refint/Chatbot.dll
+/obj/Debug/net10.0/apphost.exe
+/obj/Debug/net10.0/Chatbot.AssemblyInfo.cs
+/obj/Debug/net10.0/Chatbot.AssemblyInfoInputs.cache
+/obj/Debug/net10.0/Chatbot.assets.cache
+/obj/Debug/net10.0/Chatbot.dll
+/obj/Debug/net10.0/Chatbot.csproj.FileListAbsolute.txt
+/obj/Debug/net10.0/Chatbot.pdb
+*.json
+/obj/Chatbot.csproj.nuget.dgspec.json
+/obj/project.assets.json
+/obj/project.nuget.cache
+/obj/Debug/net10.0/Chatbot.csproj.CoreCompileInputs.cache
+/bin/Debug/net10.0/Chatbot.dll
