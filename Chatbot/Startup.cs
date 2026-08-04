@@ -27,7 +27,28 @@ namespace Chatbot
                       _ => throw new ArgumentException($"Proveedor desconocido : { proveedor }")
 
                 };
-                return cliente;
+                return cliente.AsBuilder()
+                .ConfigureOptions(o =>
+                {
+                    o.MaxOutputTokens = 1000;
+                    //la temperatura baja genera respuestas mas predecibles y una alta, tiene mas variabilidad (procesos mas creativos)
+                    o.Temperature = 0.7f;
+                })
+                //.Use(async (mensajes, opciones, next, cancellationToken) =>
+                //{
+                //    Console.WriteLine();
+                //    Console.ForegroundColor = ConsoleColor.Green;
+                //    Console.WriteLine("Antes de llamar al modelo....");
+                //    Console.ResetColor();
+
+                //    await next(mensajes, opciones, cancellationToken); //Middleware
+
+                //    Console.WriteLine();
+                //    Console.ForegroundColor = ConsoleColor.Green;
+                //    Console.WriteLine("Despues de llamar al modelo....");
+                //    Console.ResetColor();
+                //})
+                .Build(sp);
             });
         }
     }
