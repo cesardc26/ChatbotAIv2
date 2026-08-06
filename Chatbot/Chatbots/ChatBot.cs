@@ -34,7 +34,7 @@ namespace Chatbot.Chatbots
                 Las respuestas deben ser en texto plano, no usar formatos como markdown.
                 """;
 
-            mensajes.Add(new ChatMessage(role: ChatRole.System, systemPromptCsharp));
+            mensajes.Add(new ChatMessage(role: ChatRole.System, systemPromptGeneral));
 
             while (true)
             {

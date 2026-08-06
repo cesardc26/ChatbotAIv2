@@ -1,7 +1,9 @@
 ﻿using Anthropic;
+using Chatbot.Servicios;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,6 +16,16 @@ namespace Chatbot
         {
             string llaveOpenAI = Environment.GetEnvironmentVariable("OPENAI_LLAVE")!;
             string llaveAnthropicAI = Environment.GetEnvironmentVariable("CLAUDE_LLAVE")!;
+
+            //agregamos el servicio del clima
+            //esta linea practicamente se agrega el servicio del clima falso, el cual es un servicio con ciudades y climas ya definidos o quemados
+            //builder.Services.AddTransient<IServicioClima, ServicioClimaFalso>();
+
+            //en este añadimos un servicio el cual consumimos una api donde consulta el clima de cualquier ciudad
+            builder.Services.AddTransient<IServicioClima, ServiciosClimaOpenWeather>();
+            //filtrar los mensajes que retorna la consola, asi que se filtra
+            builder.Logging.AddFilter("System.Net.Http.HttpClient", LogLevel.None);
+            builder.Services.AddHttpClient();
 
             builder.Services.AddSingleton<IChatClient>(sp =>
             {
@@ -31,8 +43,11 @@ namespace Chatbot
                 .ConfigureOptions(o =>
                 {
                     o.MaxOutputTokens = 1000;
-                    //la temperatura baja genera respuestas mas predecibles y una alta, tiene mas variabilidad (procesos mas creativos)
+                    //la temperatura baja genera respuestas mas predecibles y una alta, tiene mas variabilidad (procesos mas creativos) depende del tipo de aplicacion
                     o.Temperature = 0.7f;
+
+                    o.Tools = [.. Tools.Tools.ObtenerTools(sp)];
+
                 })
                 //.Use(async (mensajes, opciones, next, cancellationToken) =>
                 //{
@@ -48,6 +63,7 @@ namespace Chatbot
                 //    Console.WriteLine("Despues de llamar al modelo....");
                 //    Console.ResetColor();
                 //})
+                .UseFunctionInvocation()
                 .Build(sp);
             });
         }
