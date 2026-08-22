@@ -13,7 +13,7 @@ namespace Chatbot.Servicios
         {
             var apikey = Environment.GetEnvironmentVariable("CLIMA_API_KEY");
             var ciudadURL = Uri.EscapeDataString(ciudad);
-            var url = $"http://api.weatherapi.com/v1/current.json?key={apikey}&q={ciudadURL}&aqi=no";
+            var url = $"http://api.weatherapi.com/v1/current.json?key={apikey}&q={ciudadURL}&aqi=no&lang=es";
             var weatherResponse = await httpClient.GetFromJsonAsync<WeatherResponse>(url);
             return weatherResponse!.Current.Condition.Text; //texto que describe el clima
         }

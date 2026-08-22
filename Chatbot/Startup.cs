@@ -23,9 +23,13 @@ namespace Chatbot
 
             //en este añadimos un servicio el cual consumimos una api donde consulta el clima de cualquier ciudad
             builder.Services.AddTransient<IServicioClima, ServiciosClimaOpenWeather>();
+            builder.Services.AddTransient<ServicioEvaluaCondiciones>();
             //filtrar los mensajes que retorna la consola, asi que se filtra
             builder.Logging.AddFilter("System.Net.Http.HttpClient", LogLevel.None);
             builder.Services.AddHttpClient();
+
+            builder.Services.AddTransient<ServicioEnviarCorreoFalso>();
+            builder.Services.AddTransient<ServicioObtenerCorreoFalso>();
 
             builder.Services.AddSingleton<IChatClient>(sp =>
             {
