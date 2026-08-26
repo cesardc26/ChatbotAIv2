@@ -67,7 +67,15 @@ namespace Chatbot
                 //    Console.WriteLine("Despues de llamar al modelo....");
                 //    Console.ResetColor();
                 //})
-                .UseFunctionInvocation()
+                .UseFunctionInvocation(null, c =>
+                {
+                    //la ia puede ver los errores de tools
+                    c.IncludeDetailedErrors = true;
+                })
+                        .Use(async (messages, options, next, cancellationToken) =>
+                        {
+                            await next(messages, options, cancellationToken);
+                        })
                 .Build(sp);
             });
         }

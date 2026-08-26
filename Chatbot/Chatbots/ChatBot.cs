@@ -21,10 +21,13 @@ namespace Chatbot.Chatbots
             var mensajes = new List<ChatMessage>();
 
             //el system prompt puede cambiar el comportamiento del modelo/chatbot que viene por defecto
+            //se ajusta para el tema de validaciones del asunto en el envio de correo falso
             var systemPromptGeneral = """
                 Eres un asistente que responde preguntas generales.
                 Debes responder en español.
                 Las respuestas deben ser en texto plano, no usar formatos como markdown.
+
+                Si un tool falla, lee el mensaje de la excepción para ver si puedes arreglarlo haciendo algún ajuste. Comunícale al usuario cualquier ajuste que vayas a realizar.
                 """;
             var systemPromptCsharp = """
                 Eres un asistente que es experto en C# y .NET.

@@ -13,6 +13,17 @@ namespace Chatbot.Servicios
             [Description("Asunto del correo")] string asunto,
             [Description("Correo del Destinatario")] string destinatario)
         {
+
+            if (!string.IsNullOrWhiteSpace(asunto) && asunto.Length > 0)
+            {
+                var primeraLetra = asunto[0].ToString();
+
+                if (primeraLetra != primeraLetra.ToUpper()) 
+                {
+                    throw new Exception("Error con el asunto del correo. La primera letra de este debe ser mayúscula");
+                }
+            }
+
             Console.WriteLine("Enviando el correo...");
 
             Console.WriteLine($"""
